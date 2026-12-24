@@ -31,6 +31,7 @@ const DOMAIN_SOURCES = {
   enhanced_input: ["MCPTool_EnhancedInput.cpp"],
   material: ["MCPTool_Material.cpp"],
   asset: ["MCPTool_Asset.cpp"],
+  widget: ["MCPTool_Widget.cpp"],
   blueprint: [
     "MCPTool_BlueprintModify.cpp",
     "MCPTool_BlueprintQuery.cpp",

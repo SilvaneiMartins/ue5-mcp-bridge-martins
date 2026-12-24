@@ -56,6 +56,7 @@ export const DOMAIN_TOOL_MAP = {
   enhanced_input: "enhanced_input",
   material: "material",
   asset: "asset",
+  widget: "widget",
 };
 
 // Blueprint operations that route to "blueprint_query" instead of "blueprint_modify"
@@ -220,6 +221,18 @@ export const ROUTER_TOOL_SCHEMA = {
     "  move uses 'destination_directory' (asset name preserved); also accepts 'destination_path' as alias.",
     "  list_assets uses 'directory'; also accepts 'path_filter' as alias (matches asset_search).",
     "",
+    'domain:"widget" (UMG Widget Blueprints; key params: widget_path, widget_name, widget_type, parent)',
+    "  ops: create, get_tree, add_widget, set_widget, remove_widget",
+    "  create needs asset_name (+ package_path, default /Game/UI; root_widget, default CanvasPanel).",
+    "  add_widget needs widget_type (TextBlock, Button, Image, VerticalBox, HorizontalBox, Overlay, Border,",
+    "  SizeBox, ScrollBox, ProgressBar, Slider, CheckBox, EditableTextBox, Spacer, CanvasPanel, or a Widget Blueprint path);",
+    "  parent defaults to the root. text on a Button creates its TextBlock label.",
+    "  Widget settings: text, font_size, color ({r,g,b,a} or '#RRGGBB'), visibility, is_variable, texture, percent,",
+    "  properties ({PropertyName: 'value'}).",
+    "  Slot in a CanvasPanel: position {x,y}, size {x,y}, anchors (preset like center/stretch/top_left or {min_x,..}),",
+    "  alignment {x,y}, auto_size, z_order. Slot in boxes/overlay/border/button: padding, h_align, v_align, fill ('auto' or weight).",
+    "  Call get_tree first on existing widgets to learn the names. Every change compiles the Widget Blueprint.",
+    "",
     "Pass all domain-specific params inside the params object.",
   ].join("\n"),
   inputSchema: {
@@ -228,7 +241,7 @@ export const ROUTER_TOOL_SCHEMA = {
     properties: {
       domain: {
         type: "string",
-        description: "blueprint | anim | character | enhanced_input | material | asset",
+        description: "blueprint | anim | character | enhanced_input | material | asset | widget",
       },
       operation: {
         type: "string",
