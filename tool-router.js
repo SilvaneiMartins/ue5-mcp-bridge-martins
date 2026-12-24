@@ -58,6 +58,7 @@ export const DOMAIN_TOOL_MAP = {
   asset: "asset",
   widget: "widget",
   data: "data",
+  niagara: "niagara",
 };
 
 // Blueprint operations that route to "blueprint_query" instead of "blueprint_modify"
@@ -244,6 +245,14 @@ export const ROUTER_TOOL_SCHEMA = {
     "  or a JSON number/bool/object/array. get_table (optional row_names, limit) / get_data_asset list names and types first.",
     "  For the character stats types prefer domain:'character'.",
     "",
+    'domain:"niagara" (Niagara VFX; key params: system_path, actor_name, template, values)',
+    "  ops: list_templates, create_system, get_parameters, set_parameters, spawn_system",
+    "  list_templates lists engine System templates (or path_filter folder). create_system copies template into",
+    "  package_path (default /Game/VFX) as asset_name. get/set_parameters: system_path changes the User parameter",
+    "  defaults; actor_name overrides them on that level actor only. values: {Name or User.Name: value};",
+    "  types: float, int, bool, vector2/3/4 ({x,y,z,w} or array), position, color ({r,g,b,a} or '#RRGGBB'), asset path.",
+    "  spawn_system places a Niagara actor (system_path, location {x,y,z}, rotation, actor_name as label).",
+    "",
     "Pass all domain-specific params inside the params object.",
   ].join("\n"),
   inputSchema: {
@@ -252,7 +261,7 @@ export const ROUTER_TOOL_SCHEMA = {
     properties: {
       domain: {
         type: "string",
-        description: "blueprint | anim | character | enhanced_input | material | asset | widget | data",
+        description: "blueprint | anim | character | enhanced_input | material | asset | widget | data | niagara",
       },
       operation: {
         type: "string",

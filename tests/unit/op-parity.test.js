@@ -33,6 +33,7 @@ const DOMAIN_SOURCES = {
   asset: ["MCPTool_Asset.cpp"],
   widget: ["MCPTool_Widget.cpp"],
   data: ["MCPTool_Data.cpp"],
+  niagara: ["MCPTool_Niagara.cpp"],
   blueprint: [
     "MCPTool_BlueprintModify.cpp",
     "MCPTool_BlueprintQuery.cpp",
