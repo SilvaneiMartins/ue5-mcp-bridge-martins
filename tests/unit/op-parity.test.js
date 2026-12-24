@@ -32,6 +32,7 @@ const DOMAIN_SOURCES = {
   material: ["MCPTool_Material.cpp"],
   asset: ["MCPTool_Asset.cpp"],
   widget: ["MCPTool_Widget.cpp"],
+  data: ["MCPTool_Data.cpp"],
   blueprint: [
     "MCPTool_BlueprintModify.cpp",
     "MCPTool_BlueprintQuery.cpp",

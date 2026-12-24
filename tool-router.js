@@ -57,6 +57,7 @@ export const DOMAIN_TOOL_MAP = {
   material: "material",
   asset: "asset",
   widget: "widget",
+  data: "data",
 };
 
 // Blueprint operations that route to "blueprint_query" instead of "blueprint_modify"
@@ -233,6 +234,16 @@ export const ROUTER_TOOL_SCHEMA = {
     "  alignment {x,y}, auto_size, z_order. Slot in boxes/overlay/border/button: padding, h_align, v_align, fill ('auto' or weight).",
     "  Call get_tree first on existing widgets to learn the names. Every change compiles the Widget Blueprint.",
     "",
+    'domain:"data" (Data Tables and Data Assets of any struct/class; key params: table_path, asset_path, row_name, values)',
+    "  ops: create_table, get_table, set_row, remove_row, rename_row,",
+    "  create_data_asset, get_data_asset, set_data_asset",
+    "  create_table needs asset_name + row_struct (FTableRowBase subclass or User Defined Struct path); package_path default /Game/Data.",
+    "  create_data_asset needs asset_name + asset_class (UDataAsset/UPrimaryDataAsset subclass or Blueprint path), optional values.",
+    "  set_row adds the row when missing (create_if_missing=false to refuse) and changes only the given columns.",
+    "  values: {Column or Property: value}; value is Unreal text ('12.5', 'True', '(X=1,Y=2,Z=0)', '/Game/Path/Asset.Asset', enum name)",
+    "  or a JSON number/bool/object/array. get_table (optional row_names, limit) / get_data_asset list names and types first.",
+    "  For the character stats types prefer domain:'character'.",
+    "",
     "Pass all domain-specific params inside the params object.",
   ].join("\n"),
   inputSchema: {
@@ -241,7 +252,7 @@ export const ROUTER_TOOL_SCHEMA = {
     properties: {
       domain: {
         type: "string",
-        description: "blueprint | anim | character | enhanced_input | material | asset | widget",
+        description: "blueprint | anim | character | enhanced_input | material | asset | widget | data",
       },
       operation: {
         type: "string",
