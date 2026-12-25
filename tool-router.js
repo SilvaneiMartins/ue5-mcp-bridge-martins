@@ -59,6 +59,9 @@ export const DOMAIN_TOOL_MAP = {
   widget: "widget",
   data: "data",
   niagara: "niagara",
+  sequencer: "sequencer",
+  pcg: "pcg",
+  landscape: "landscape",
 };
 
 // Blueprint operations that route to "blueprint_query" instead of "blueprint_modify"
@@ -253,6 +256,31 @@ export const ROUTER_TOOL_SCHEMA = {
     "  types: float, int, bool, vector2/3/4 ({x,y,z,w} or array), position, color ({r,g,b,a} or '#RRGGBB'), asset path.",
     "  spawn_system places a Niagara actor (system_path, location {x,y,z}, rotation, actor_name as label).",
     "",
+    'domain:"sequencer" (Level Sequences; key params: sequence_path, actor_name; times in seconds)',
+    "  ops: create_sequence, get_sequence, set_range, add_actor, remove_actor,",
+    "  add_keyframes, add_camera_cut, place_in_level",
+    "  create_sequence needs asset_name (+ package_path, default /Game/Cinematics; duration 5; fps 30). set_range: duration and/or fps.",
+    "  add_keyframes keys: [{time, location {x,y,z}, rotation {pitch,yaw,roll}, scale {x,y,z}, visible, fov, focal_length, interpolation}];",
+    "  interpolation cubic|linear|constant. Adds the actor when needed, keys only the given components and replaces a key at the same time.",
+    "  Rotations interpolate as numbers (170 -> 190, not -170). fov for plain cameras, focal_length (mm) for CineCameraActor.",
+    "  add_camera_cut shows the camera actor_name from 'time' on. place_in_level spawns the player actor (auto_play, default true).",
+    "",
+    'domain:"pcg" (PCG graphs; key params: graph_path, node, values, actor_name)',
+    "  ops: create_graph, get_graph, list_node_types, add_node, set_node, remove_node,",
+    "  connect, disconnect, spawn_volume, generate, cleanup, get_status",
+    "  get_graph lists nodes, pins and edges; with 'node' it lists that node's settings. Call it before editing an existing graph.",
+    "  add_node: node_type (from list_node_types, optional filter), title, values, position {x,y}. set_node: values and/or title.",
+    "  values: {Setting: value} (Unreal text or JSON); 'Setting.Inner' for inner settings, e.g. a Static Mesh Spawner's",
+    "  'MeshSelectorParameters.MeshEntries': '((Descriptor=(StaticMesh=/Game/Tree.Tree),Weight=1))'.",
+    "  connect/disconnect: from_node, to_node, optional from_pin/to_pin (default first pin); 'input' and 'output' are the graph's own nodes.",
+    "  spawn_volume: location, size {x,y,z} cm, actor_name (label). generate/cleanup/get_status use actor_name; generation is async.",
+    "",
+    'domain:"landscape" (material layers of a Landscape, not height; key params: layer, location, radius)',
+    "  ops: get_info, get_weights, paint_layer",
+    "  get_info lists bounds, layers and edit layers. actor_name only when there is more than one landscape.",
+    "  paint_layer: layer + location {x,y} + radius (cm), or fill=true; strength 0-1, falloff 0-1 (default 0.5), erase, edit_layer.",
+    "  create_layer_info=true creates the Layer Info asset a never painted layer needs (layer_info_path folder).",
+    "",
     "Pass all domain-specific params inside the params object.",
   ].join("\n"),
   inputSchema: {
@@ -261,7 +289,7 @@ export const ROUTER_TOOL_SCHEMA = {
     properties: {
       domain: {
         type: "string",
-        description: "blueprint | anim | character | enhanced_input | material | asset | widget | data | niagara",
+        description: "blueprint | anim | character | enhanced_input | material | asset | widget | data | niagara | sequencer | pcg | landscape",
       },
       operation: {
         type: "string",

@@ -309,7 +309,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       return {
         content: [{
           type: "text",
-          text: `Error: Unknown domain "${domain}". Valid domains: blueprint, anim, character, enhanced_input, material, asset, widget, data, niagara`,
+          text: `Error: Unknown domain "${domain}". Valid domains: blueprint, anim, character, enhanced_input, material, asset, widget, data, niagara, sequencer, pcg, landscape`,
         }],
         isError: true,
       };

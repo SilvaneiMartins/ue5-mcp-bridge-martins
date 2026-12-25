@@ -36,6 +36,7 @@ describe("classifyTool", () => {
     const megas = [
       "blueprint_modify", "anim_blueprint_modify", "character",
       "character_data", "enhanced_input", "material", "asset", "widget", "data", "niagara",
+      "sequencer", "pcg", "landscape",
     ];
     for (const name of megas) {
       expect(classifyTool(name)).toBe("mega");
@@ -127,6 +128,9 @@ describe("ROUTER_TOOL_SCHEMA", () => {
     expect(desc).toContain('"widget"');
     expect(desc).toContain('"data"');
     expect(desc).toContain('"niagara"');
+    expect(desc).toContain('"sequencer"');
+    expect(desc).toContain('"pcg"');
+    expect(desc).toContain('"landscape"');
   });
 
   it("is not read-only (mega-tools mutate state)", () => {
@@ -187,8 +191,8 @@ describe("classification sets", () => {
     expect(HIDDEN_TOOL_NAMES.size).toBe(9);
   });
 
-  it("DOMAIN_TOOL_MAP has 9 domains with correct values", () => {
-    expect(Object.keys(DOMAIN_TOOL_MAP)).toHaveLength(9);
+  it("DOMAIN_TOOL_MAP has 12 domains with correct values", () => {
+    expect(Object.keys(DOMAIN_TOOL_MAP)).toHaveLength(12);
     expect(DOMAIN_TOOL_MAP.blueprint).toBe("blueprint_modify");
     expect(DOMAIN_TOOL_MAP.anim).toBe("anim_blueprint_modify");
     expect(DOMAIN_TOOL_MAP.character).toBe("character");
@@ -198,6 +202,9 @@ describe("classification sets", () => {
     expect(DOMAIN_TOOL_MAP.widget).toBe("widget");
     expect(DOMAIN_TOOL_MAP.data).toBe("data");
     expect(DOMAIN_TOOL_MAP.niagara).toBe("niagara");
+    expect(DOMAIN_TOOL_MAP.sequencer).toBe("sequencer");
+    expect(DOMAIN_TOOL_MAP.pcg).toBe("pcg");
+    expect(DOMAIN_TOOL_MAP.landscape).toBe("landscape");
   });
 
   it("BLUEPRINT_QUERY_OPS has 9 entries", () => {

@@ -34,6 +34,9 @@ const DOMAIN_SOURCES = {
   widget: ["MCPTool_Widget.cpp"],
   data: ["MCPTool_Data.cpp"],
   niagara: ["MCPTool_Niagara.cpp"],
+  sequencer: ["MCPTool_Sequencer.cpp"],
+  pcg: ["MCPTool_PCG.cpp"],
+  landscape: ["MCPTool_Landscape.cpp"],
   blueprint: [
     "MCPTool_BlueprintModify.cpp",
     "MCPTool_BlueprintQuery.cpp",
